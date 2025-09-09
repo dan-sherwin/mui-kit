@@ -1,0 +1,54 @@
+{
+  "name": "@spacelink/mui-kit",
+  "version": "0.1.2",
+  "description": "Reusable MUI-based React components for internal Spacelink apps",
+  "main": "dist/index.mjs",
+  "types": "dist/index.d.mts",
+  "module": "dist/index.mjs",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "clean": "rm -rf dist",
+    "generate-readme": "npx ts-node generate-readme.mts"
+  },
+  "keywords": [
+    "mui",
+    "react",
+    "components",
+    "spacelink",
+    "esm",
+    "typescript"
+  ],
+  "author": "Dan Sherwin",
+  "license": "ISC",
+  "publishConfig": {
+    "registry": "http://repomgr.corp.spacelink.com:8081/repository/npm-repo"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://git.corp.spacelink.com/sdks/react/mui-kit"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "react-docgen-typescript": "^2.2.2",
+    "tsup": "^7.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@fontsource/roboto": "^5.2.5",
+    "@mui/icons-material": "^7.0.2",
+    "@mui/material": "^7.0.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ts-node": "^10.9.2"
+  },
+  "dependencies": {
+  }
+}
