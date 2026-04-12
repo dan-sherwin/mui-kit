@@ -1,6 +1,6 @@
 {
   "name": "@dsherwin/mui-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Reusable MUI-based React components",
   "main": "dist/index.mjs",
   "types": "dist/index.d.mts",
@@ -38,7 +38,7 @@
     "react-docgen-typescript": "^2.4.0",
     "ts-node": "^10.9.2",
     "tsup": "^8.5.1",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.2"
   },
   "peerDependencies": {
     "@emotion/react": "^11.14.0",
