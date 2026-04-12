@@ -1,5 +1,8 @@
-import { Stack, StackProps } from "@mui/material";
+import { Stack, StackProps, Theme } from "@mui/material";
+import { SystemProps, unstable_extendSxProp } from "@mui/system";
 import React, { ForwardedRef, Ref, RefObject, forwardRef, useCallback } from "react";
+
+type StackCompatSystemProps = Omit<SystemProps<Theme>, "color">;
 
 /**
  * Common props for VStack and HStack components.
@@ -12,17 +15,17 @@ import React, { ForwardedRef, Ref, RefObject, forwardRef, useCallback } from "re
  * - align: alias for `alignItems`
  * - justify: alias for `justifyContent`
  */
-export interface StackersProps extends StackProps {
+export interface StackersProps extends StackProps, StackCompatSystemProps {
   /**
    * Deprecated: use the standard React ref instead.
    */
-  innerRef?: RefObject<HTMLDivElement>;
+  innerRef?: RefObject<HTMLDivElement | null>;
   /** Alias for spacing (e.g., 0..n). Only used when `spacing` is not provided. */
   gap?: StackProps["spacing"];
   /** Alias for alignItems. Only used when `alignItems` is not provided. */
-  align?: StackProps["alignItems"];
+  align?: StackCompatSystemProps["alignItems"];
   /** Alias for justifyContent. Only used when `justifyContent` is not provided. */
-  justify?: StackProps["justifyContent"];
+  justify?: StackCompatSystemProps["justifyContent"];
 }
 /**
  * @deprecated Use StackersProps instead.
@@ -64,15 +67,18 @@ export const VStack = forwardRef<HTMLDivElement, StackersProps>(function VStack(
 ) {
   const { innerRef, gap, align, justify, spacing, alignItems, justifyContent, direction: _direction, ...rest } = props as StackersProps;
   const mergedRef = useMergedRef<HTMLDivElement>(ref, innerRef);
+  const stackProps = unstable_extendSxProp({
+    ...rest,
+    alignItems: alignItems ?? align,
+    justifyContent: justifyContent ?? justify,
+  });
 
   return (
     <Stack
       direction="column"
       spacing={spacing ?? gap}
-      alignItems={alignItems ?? align}
-      justifyContent={justifyContent ?? justify}
       ref={mergedRef}
-      {...rest}
+      {...stackProps}
     />
   );
 });
@@ -88,15 +94,18 @@ export const HStack = forwardRef<HTMLDivElement, StackersProps>(function HStack(
 ) {
   const { innerRef, gap, align, justify, spacing, alignItems, justifyContent, direction: _direction, ...rest } = props as StackersProps;
   const mergedRef = useMergedRef<HTMLDivElement>(ref, innerRef);
+  const stackProps = unstable_extendSxProp({
+    ...rest,
+    alignItems: alignItems ?? align,
+    justifyContent: justifyContent ?? justify,
+  });
 
   return (
     <Stack
       direction="row"
       spacing={spacing ?? gap}
-      alignItems={alignItems ?? align}
-      justifyContent={justifyContent ?? justify}
       ref={mergedRef}
-      {...rest}
+      {...stackProps}
     />
   );
 });

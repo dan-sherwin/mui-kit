@@ -44,7 +44,7 @@ export const ConstrainedMainContent = ({
                                            minWidth = 1024,
                                            maxWidth = 1600,
                                        }: ConstrainedMainContentProps) => {
-    const ref = useRef<HTMLDivElement | null>(null);
+    const ref = useRef<HTMLDivElement>(null);
     const {width, height} = useContainerDimensions(ref);
     return (<>
         <VStack
@@ -61,9 +61,11 @@ export const ConstrainedMainContent = ({
         >
             {children}
             <Typography
-                position="absolute"
-                right={0}
-                top={-4}
+                sx={{
+                    position: "absolute",
+                    right: 0,
+                    top: -4,
+                }}
             >{width + "x" + height}</Typography>
         </VStack>
     </>);
