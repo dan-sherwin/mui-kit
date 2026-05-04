@@ -1,6 +1,6 @@
 {
   "name": "@dsherwin/mui-kit",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Reusable MUI-based React components",
   "main": "dist/index.mjs",
   "types": "dist/index.d.mts",
@@ -30,7 +30,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dan-sherwin/mui-kit.git"
+    "url": "git+https://github.com/dan-sherwin/mui-kit.git"
   },
   "devDependencies": {
     "@types/react": "^19.2.14",
@@ -49,6 +49,5 @@
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   },
-  "dependencies": {
-  }
+  "dependencies": {}
 }

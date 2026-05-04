@@ -1,6 +1,15 @@
 import {ReactNode} from "react";
+import {GlobalStyles} from "@mui/material";
 import {Messages} from "./Messages";
 import {MuiPrompts} from "./Prompts";
+
+const muiKitGlobalStyles = {
+    "@supports (-webkit-appearance: none)": {
+        ".MuiOutlinedInput-notchedOutline legend": {
+            visibility: "visible !important",
+        },
+    },
+};
 
 /**
  * MuiKit is a React functional component designed to compose and render its children elements
@@ -13,6 +22,7 @@ import {MuiPrompts} from "./Prompts";
  */
 export const MuiKit = ({children}: { children: ReactNode }) => {
     return <>
+        <GlobalStyles styles={muiKitGlobalStyles}/>
         <Messages>
             <MuiPrompts>
                 {children}
